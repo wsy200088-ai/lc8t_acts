@@ -191,45 +191,6 @@
 
   .action-btn:hover { background: var(--bg2); color: var(--text); }
 
-  .action-btn.danger {
-    color: var(--accent);
-    border-color: var(--accent);
-    background: var(--accent-soft);
-  }
-  .action-btn.danger:hover {
-    background: var(--accent);
-    color: #fff;
-    border-color: var(--accent);
-  }
-
-  .action-btn.primary {
-    background: var(--manual);
-    color: #fff;
-    border-color: var(--manual);
-  }
-  .action-btn.primary:hover { background: #2766B4; color: #fff; }
-
-  .move-ctrl {
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
-    flex-shrink: 0;
-  }
-  .move-btn {
-    width: 18px;
-    height: 14px;
-    border: 1px solid var(--border);
-    background: var(--card);
-    color: var(--text2);
-    cursor: pointer;
-    font-size: 8px;
-    padding: 0;
-    line-height: 1;
-    border-radius: var(--r-sm);
-    transition: all 0.1s;
-  }
-  .move-btn:not(:disabled):hover { background: var(--manual); color: #fff; border-color: var(--manual); }
-  .move-btn:disabled { opacity: 0.2; cursor: not-allowed; }
 
   .tabs {
     display: flex;
@@ -570,85 +531,12 @@
     flex-shrink: 0;
   }
 
-  .ctrl-input {
-    width: 32px;
-    font-size: 12px;
-    padding: 3px 3px;
-    border: 1px solid var(--border);
-    border-radius: 0;
-    text-align: center;
-    font-family: inherit;
-    background: var(--card);
-    color: var(--text);
-    -moz-appearance: textfield;
-  }
-  .ctrl-input::-webkit-inner-spin-button,
-  .ctrl-input::-webkit-outer-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
-  }
-
-  .ctrl-input.customized {
-    border-color: var(--manual);
-    background: #F0F6FC;
-    color: var(--text);
-    font-weight: 600;
-  }
-
-  .ctrl-input.invalid {
-    border-color: var(--accent);
-    background: #FFF0F0;
-  }
-
-  .input-stepper {
-    display: inline-flex;
-    align-items: center;
-  }
-
-  .step-btn {
-    width: 16px;
-    height: 22px;
-    border: 1px solid var(--border);
-    background: var(--card);
-    color: var(--text);
-    cursor: pointer;
-    font-size: 9px;
-    padding: 0;
-    transition: all 0.1s;
-    line-height: 1;
-    user-select: none;
-  }
-  .step-btn.left { border-radius: var(--r-sm) 0 0 var(--r-sm); border-right: 0; }
-  .step-btn.right { border-radius: 0 var(--r-sm) var(--r-sm) 0; border-left: 0; }
-  .step-btn:hover { background: var(--manual); color: #fff; border-color: var(--manual); }
-  .step-btn:active { background: #2766B4; }
-  .input-stepper.customized .step-btn { border-color: var(--manual); }
-
-  .reset-btn {
-    font-size: 12px;
-    padding: 2px 5px;
-    border-radius: var(--r-sm);
-    border: 1px solid var(--border);
-    cursor: pointer;
-    font-weight: 500;
-    transition: all 0.12s;
-    background: var(--card);
-    color: var(--text2);
-    min-width: 22px;
-    height: 22px;
-    line-height: 1;
-    margin-left: 4px;
-  }
-  .reset-btn:not(:disabled):hover { background: var(--bg2); color: var(--accent); border-color: var(--accent); }
-  .reset-btn:disabled { opacity: 0.25; cursor: not-allowed; }
-
-  /* customized state is shown only on the right-side input/stepper to avoid visual noise */
 
   .axis {
     position: relative;
     height: 26px;
     margin-left: 120px;
-    margin-right: 174px;
+    margin-right: 0;
     margin-top: 4px;
   }
 
@@ -1218,9 +1106,7 @@
   </div>
   <div class="control-row">
     <div class="action-row">
-      <button class="action-btn primary" onclick="autoOptimize()" title="清除全部客製化、回到預設 3M 週期排程（9-11、12-14、…、33-35）。">⚙ 重設為預設排程</button>
       <button class="action-btn" onclick="copyShareUrl()">複製網址</button>
-      <button class="action-btn danger" onclick="resetAllOverrides()">全部重設</button>
     </div>
   </div>
 </div>
@@ -1242,15 +1128,6 @@
   <div class="batch-body" id="lookupBody"></div>
 </div>
 
-<div class="batch-panel" id="medianPanel">
-  <div class="batch-header" onclick="toggleMedianPanel()">
-    <div class="batch-header-title">
-      參考資料：各商品 × 通路別 購買月齡中位數
-    </div>
-    <div class="batch-chev">▶</div>
-  </div>
-  <div class="batch-body" id="medianBody"></div>
-</div>
 
 <div id="toast" class="toast"></div>
 
@@ -1280,18 +1157,18 @@ const skus = [
       TM: {n:464,  median:23, P25:15, P50:23, P60:25, P70:28, P75:30, P90:39},
       KOL:{n:245,  median:22, P25:16, P50:22, P60:25, P70:28, P75:30, P90:47},
       ALL:{n:979,  median:23, P25:16, P50:23, P60:25, P70:29, P75:31, P90:47}}},
-  { sku:'20250FA00', name:'好情緒EQ套組', theme:'情緒人際', entryAge:30, price:2199, color:'#B17725',
-    channels:{
-      WEB:{n:832,  median:33, P25:25, P50:33, P60:36, P70:39, P75:41, P90:55},
-      TM: {n:1608, median:36, P25:28, P50:36, P60:36, P70:39, P75:42, P90:49},
-      KOL:{n:576,  median:30, P25:21, P50:30, P60:32, P70:35, P75:36, P90:43},
-      ALL:{n:3016, median:34, P25:25, P50:34, P60:36, P70:38, P75:40, P90:49}}},
   { sku:'20230MY00', name:'英語Plus初階', theme:'英語啟蒙', entryAge:12, price:4800, color:'#DB5F8E',
     channels:{
       WEB:{n:332,  median:30, P25:22, P50:30, P60:35, P70:38, P75:40, P90:55},
       TM: {n:893,  median:31, P25:22, P50:31, P60:35, P70:36, P75:38, P90:49},
       KOL:{n:272,  median:23, P25:17, P50:23, P60:27, P70:30, P75:31, P90:46},
       ALL:{n:1497, median:29, P25:20, P50:29, P60:33, P70:36, P75:38, P90:49}}},
+  { sku:'20250FA00', name:'好情緒EQ套組', theme:'情緒人際', entryAge:30, price:2199, color:'#B17725',
+    channels:{
+      WEB:{n:832,  median:33, P25:25, P50:33, P60:36, P70:39, P75:41, P90:55},
+      TM: {n:1608, median:36, P25:28, P50:36, P60:36, P70:39, P75:42, P90:49},
+      KOL:{n:576,  median:30, P25:21, P50:30, P60:32, P70:35, P75:36, P90:43},
+      ALL:{n:3016, median:34, P25:25, P50:34, P60:36, P70:38, P75:40, P90:49}}},
   { sku:'20220MY00', name:'英語進階版',   theme:'英語進階', entryAge:36, price:4500, color:'#9F3A66',
     channels:{
       WEB:{n:117,  median:40, P25:32, P50:40, P60:46, P70:50, P75:51, P90:62},
@@ -1381,15 +1258,15 @@ function buildSlots(startAge) {
 //   ・「結束月齡」 ＝ 配信上限（actualStart > 上限 なら略過、上限 ＝ 開始 +12M で
 //     「登錄から 12M 以内の會員に届く」意味）
 const INITIAL_WINDOWS = [
-  [9,  21],   // 點讀圖鑑
-  [12, 24],   // 好習慣套組
-  [15, 27],   // 語彙智育套組
-  [18, 30],   // 好情緒EQ套組
-  [21, 33],   // 英語Plus初階
-  [24, 36],   // 英語進階版
-  [27, 39],   // 點讀大冒險
-  [30, 42],   // 數學套組
-  [33, 45],   // 注音拼音套組
+  [8,  24],   // 點讀圖鑑
+  [11, 26],   // 好習慣套組
+  [14, 32],   // 語彙智育套組
+  [18, 40],   // 英語Plus初階
+  [26, 42],   // 好情緒EQ套組
+  [34, 54],   // 英語進階版
+  [36, 48],   // 點讀大冒險
+  [40, 56],   // 數學套組
+  [44, 62],   // 注音拼音套組
 ];
 
 function initialDefaults(idx) {
@@ -1591,7 +1468,6 @@ function render() {
   renderSummary(timeline);
   renderChart(timeline);
   renderLookupPanel();
-  renderMedianPanel();
 }
 
 function renderSummary(timeline) {
@@ -1639,14 +1515,8 @@ function renderChart(timeline) {
       warnTag += `<span class="warn-icon" title="結束 ${endAge}M 超過 WEB ${currentPct}（${stats[currentPct]}M）">⚑</span>`;
     }
 
-    // Row label + move controls
-    const upDisabled = displayIdx === 0 ? 'disabled' : '';
-    const downDisabled = displayIdx === order.length - 1 ? 'disabled' : '';
+    // Row label
     html += `<div class="row" data-idx="${idx}">
-      <div class="move-ctrl">
-        <button class="move-btn" onclick="moveProduct(${displayIdx}, -1)" ${upDisabled} title="向上移動">▲</button>
-        <button class="move-btn" onclick="moveProduct(${displayIdx}, 1)" ${downDisabled} title="向下移動">▼</button>
-      </div>
       <div class="${labelClass}">
         <div class="row-label-name">${warnTag}${sku.name}</div>
         <div class="row-label-theme">${sku.theme}</div>
@@ -1723,31 +1593,7 @@ function renderChart(timeline) {
     }
     html += `</div>`;
 
-    // Row controls (inline) — inputs = default delivery window (system shifts to avoid overlap)
-    const inputClass = 'ctrl-input' + (customized ? ' customized' : '');
-    const stepperClass = 'input-stepper' + (customized ? ' customized' : '');
-    html += `<div class="row-controls" title="左 ＝ 配信希望開始月齡（系統會自動延後避免重疊）｜右 ＝ 配信上限（超過此月齡則略過）｜◀▶ 各獨立 ±1M">
-        <div class="${stepperClass}">
-          <button class="step-btn left" onclick="stepInput(${idx}, 'startAge', -1)" title="開始 -1M">◀</button>
-          <input type="number" class="${inputClass}" value="${desiredStart}"
-                 min="${MIN_AGE}" max="84" step="1"
-                 data-idx="${idx}" data-field="startAge"
-                 onchange="onRowInputChange(this)" title="配信希望開始月齡">
-          <button class="step-btn right" onclick="stepInput(${idx}, 'startAge', 1)" title="開始 +1M">▶</button>
-        </div>
-        <div class="${stepperClass}" style="margin-left:6px;">
-          <button class="step-btn left" onclick="stepInput(${idx}, 'endAge', -1)" title="上限 -1M">◀</button>
-          <input type="number" class="${inputClass}" value="${desiredEnd}"
-                 min="${MIN_AGE}" max="84" step="1"
-                 data-idx="${idx}" data-field="endAge"
-                 onchange="onRowInputChange(this)" title="配信上限月齡（超過則略過）">
-          <button class="step-btn right" onclick="stepInput(${idx}, 'endAge', 1)" title="上限 +1M">▶</button>
-        </div>
-        <button class="reset-btn" onclick="resetDefault(${idx})"
-                ${customized ? '' : 'disabled'}
-                title="${customized ? '重設為原始預設值 (' + initialDefaults(idx).startAge + '~' + initialDefaults(idx).endAge + 'M)' : '已是預設值'}">↺</button>
-      </div>
-    </div>`;
+    html += `</div>`;
   });
 
   // Axis
@@ -1775,14 +1621,13 @@ function renderChart(timeline) {
     <div class="legend-item"><span class="warn-icon" style="color:var(--manual);">↪</span>因重疊或生日月自動延後</div>
     <div class="legend-item"><span class="warn-icon" style="color:#7C5DC0;">⤴</span>跨生日月延伸</div>
     <div class="legend-item"><span class="warn-icon" style="color:var(--accent);">⚑</span>已超過 WEB P70</div>
-    <div class="legend-item"><span class="legend-line" style="background:var(--manual);"></span>右側欄位藍色＝客製化預設</div>
   </div>`;
 
   // Logic box (Traditional Chinese)
   html += `<div class="logic-box">
     <strong>配信順序邏輯</strong>
-    ① 依發展主題順序（語彙啟蒙 → 生活習慣 → 語彙知育 → 情緒人際 → 英語啟蒙 → 英語進階 → 邏輯集中 → 數感邏輯 → 就學準備）<br>
-    ② 預設配置 ＝ 9M 起、每 3M 一組的 2M 視窗（9-11、12-14、15-17、…、33-35）。商品 9 個全部排在 9~35M 區段內<br>
+    ① 依發展主題順序（語彙啟蒙 → 生活習慣 → 語彙知育 → 英語啟蒙 → 情緒人際 → 英語進階 → 邏輯集中 → 數感邏輯 → 就學準備）<br>
+    ② 各商品最早推播時間已固定（8 → 11 → 14 → 18 → 26 → 34 → 36 → 40 → 44M），嚴格遞增無衝突<br>
     ③ 右側「開始月齡」 ＝ 配信希望開始月齡。系統會自動延後避免與前商品重疊（以「↪」標示）<br>
     ④ 右側「配信上限月齡」 ＝ 此月齡之後不再配信本商品。如登錄月齡（或前商品結束）已超過上限，此商品<strong>略過</strong>（例：5 歲登錄者不會再收到 P1 點讀圖鑑）<br>
     ⑤ 配信節奏 ＝ 每商品 隔週1次、最多 ${MAX_COUNT} 次。Dot 若落在生日月（${BIRTHDAY_MONTHS.join(' / ')}M）會自動推到下一隔週枠，campaign 自動跨月延伸（以「<span style="color:#7C5DC0;">⤴</span>」標示）<br>
